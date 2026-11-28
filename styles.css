@@ -1105,4 +1105,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  /* Keep scanline and other visibility-critical animations visible */
+  .hero__scanline { opacity: .55 !important; animation: none !important; }
+  .aurora-edge { opacity: .65 !important; animation: none !important; }
 }
