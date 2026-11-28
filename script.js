@@ -2,7 +2,12 @@
 const workbench = document.querySelector('.workbench');
 const layers = [...document.querySelectorAll('[data-depth]')];
 
-// 3D Parallax Movement on Mouse Pointer
+// Capability detection — pointer type + motion preferences
+const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// 3D Parallax Movement on Mouse Pointer (fine-pointer, motion-OK devices only)
 if (workbench) {
   let mouseX = 0;
   let mouseY = 0;
@@ -10,14 +15,14 @@ if (workbench) {
   let currentY = 0;
   let isMoving = false;
 
-  window.addEventListener('pointermove', (event) => {
+  const onParallaxMove = (event) => {
     mouseX = (event.clientX / window.innerWidth - 0.5) * 2;
     mouseY = (event.clientY / window.innerHeight - 0.5) * 2;
     if (!isMoving) {
       isMoving = true;
       requestAnimationFrame(updateParallax);
     }
-  }, { passive: true });
+  };
 
   function updateParallax() {
     currentX += (mouseX - currentX) * 0.1;
@@ -35,6 +40,28 @@ if (workbench) {
       isMoving = false;
     }
   }
+
+  function resetParallax() {
+    layers.forEach((layer) => {
+      layer.style.transform = layer.classList.contains('hero__artifact') ? 'rotate(2deg)' : '';
+    });
+    currentX = 0;
+    currentY = 0;
+  }
+
+  function syncParallax() {
+    const enabled = finePointerQuery.matches && !reducedMotionQuery.matches;
+    if (enabled) {
+      window.addEventListener('pointermove', onParallaxMove, { passive: true });
+    } else {
+      window.removeEventListener('pointermove', onParallaxMove);
+      isMoving = false;
+      resetParallax();
+    }
+  }
+  syncParallax();
+  finePointerQuery.addEventListener('change', syncParallax);
+  reducedMotionQuery.addEventListener('change', syncParallax);
 }
 
 // Hardware Panel: Mode Switch & Ambience Meter
@@ -302,7 +329,7 @@ function initProjectCoverflow() {
 
 initProjectCoverflow();
 
-// Custom Cat Cursor
+// Custom Cat Cursor — desktop only (fine pointer). No listeners/rAF on touch.
 const catCursor = document.querySelector('.cat-cursor');
 if (catCursor) {
   let cursorX = window.innerWidth / 2;
@@ -310,16 +337,7 @@ if (catCursor) {
   let curX = cursorX;
   let curY = cursorY;
   let rafId = null;
-
-  document.addEventListener('pointermove', (event) => {
-    cursorX = event.clientX;
-    cursorY = event.clientY;
-    catCursor.classList.add('is-visible');
-
-    if (!rafId) {
-      rafId = requestAnimationFrame(renderCursor);
-    }
-  }, { passive: true });
+  let cursorEnabled = false;
 
   function renderCursor() {
     curX += (cursorX - curX) * 0.25;
@@ -334,7 +352,14 @@ if (catCursor) {
     }
   }
 
-  document.addEventListener('pointerover', (event) => {
+  const onCursorMove = (event) => {
+    cursorX = event.clientX;
+    cursorY = event.clientY;
+    catCursor.classList.add('is-visible');
+    if (!rafId) rafId = requestAnimationFrame(renderCursor);
+  };
+
+  const onCursorOver = (event) => {
     const target = event.target instanceof Element ? event.target.closest('a, button, input, textarea, .desk-sticker, .skill-switch, .portrait-frame__image-wrap, [data-clickable]') : null;
     if (!target) return;
     catCursor.classList.add('is-hovering');
@@ -350,13 +375,32 @@ if (catCursor) {
         state.textContent = 'TAP';
       }
     }
-  });
+  };
 
-  document.addEventListener('pointerout', (event) => {
+  const onCursorOut = (event) => {
     const target = event.target instanceof Element ? event.target.closest('a, button, input, textarea, .desk-sticker, .skill-switch, .portrait-frame__image-wrap, [data-clickable]') : null;
     const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest('a, button, input, textarea, .desk-sticker, .skill-switch, .portrait-frame__image-wrap, [data-clickable]') : null;
     if (target && !next) catCursor.classList.remove('is-hovering');
-  });
+  };
+
+  function syncCursor() {
+    const enable = finePointerQuery.matches;
+    if (enable === cursorEnabled) return;
+    cursorEnabled = enable;
+    if (enable) {
+      document.addEventListener('pointermove', onCursorMove, { passive: true });
+      document.addEventListener('pointerover', onCursorOver);
+      document.addEventListener('pointerout', onCursorOut);
+    } else {
+      document.removeEventListener('pointermove', onCursorMove);
+      document.removeEventListener('pointerover', onCursorOver);
+      document.removeEventListener('pointerout', onCursorOut);
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      catCursor.classList.remove('is-visible', 'is-hovering');
+    }
+  }
+  syncCursor();
+  finePointerQuery.addEventListener('change', syncCursor);
 }
 
 // Scroll Progress
@@ -364,7 +408,8 @@ const scrollProgress = document.querySelector('[data-scroll-progress]');
 const updateScrollProgress = () => {
   if (!scrollProgress) return;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  scrollProgress.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
+  const ratio = maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0;
+  scrollProgress.style.transform = `scaleX(${ratio})`;
 };
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
 window.addEventListener('resize', updateScrollProgress);
@@ -391,31 +436,16 @@ if (!('IntersectionObserver' in window)) {
   scrollTargets.forEach((target) => scrollObserver.observe(target));
 }
 
-// rAF-throttled scroll fallback for browsers without IntersectionObserver
-let scrollRAF = null;
-const updateScrollAnimations = () => {
-  if (scrollRAF) return;
-  scrollRAF = requestAnimationFrame(() => {
-    scrollRAF = null;
-    scrollTargets.forEach((target) => {
-      const rect = target.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
-        target.classList.add('is-visible');
-      } else {
-        target.classList.remove('is-visible');
-      }
-    });
-  });
-};
-window.addEventListener('scroll', updateScrollAnimations, { passive: true });
-window.addEventListener('resize', updateScrollAnimations);
-updateScrollAnimations();
-
 // ─── AURORA CANVAS PARTICLE SYSTEM ──────────────────────────────────────────
+// Skipped entirely for reduced-motion users; lighter on coarse-pointer devices;
+// pauses when the tab is hidden.
 (function initAurora() {
   const canvas = document.getElementById('aurora-canvas');
   if (!canvas || !canvas.getContext) return;
+  if (reducedMotionQuery.matches) { canvas.style.display = 'none'; return; }
   const ctx = canvas.getContext('2d');
+  const isCoarse = coarsePointerQuery.matches;
+  const useGlow = !isCoarse && !reducedMotionQuery.matches;
 
   // Aurora orb colors — neon electric palette
   const COLORS = [
@@ -504,8 +534,10 @@ updateScrollAnimations();
     }
     draw() {
       ctx.fillStyle = this.color + this.alpha + ')';
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = this.color + '0.8)';
+      if (useGlow) {
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = this.color + '0.8)';
+      }
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
       ctx.fill();
@@ -513,25 +545,31 @@ updateScrollAnimations();
     }
   }
 
-  // Init orbs and sparks
-  for (let i = 0; i < 7; i++) orbs.push(new Orb());
-  for (let i = 0; i < 55; i++) sparks.push(new Spark());
+  // Init orbs and sparks (fewer on touch devices)
+  const orbCount = isCoarse ? 4 : 7;
+  const sparkCount = isCoarse ? 22 : 55;
+  for (let i = 0; i < orbCount; i++) orbs.push(new Orb());
+  for (let i = 0; i < sparkCount; i++) sparks.push(new Spark());
 
-  // Optional: react to mouse — nearby orbs shift toward cursor
+  // Optional: react to mouse — nearby orbs shift toward cursor (fine pointer only)
   let mx = W / 2, my = H / 2;
-  window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  if (!isCoarse) {
+    window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  }
 
   function tick() {
     ctx.clearRect(0, 0, W, H);
 
     // Draw orbs
     orbs.forEach((orb) => {
-      // Subtle mouse attraction
-      const dx = mx - orb.x, dy = my - orb.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 500) {
-        orb.x += (dx / dist) * 0.08;
-        orb.y += (dy / dist) * 0.05;
+      // Subtle mouse attraction (fine pointer only)
+      if (!isCoarse) {
+        const dx = mx - orb.x, dy = my - orb.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 500 && dist > 0) {
+          orb.x += (dx / dist) * 0.08;
+          orb.y += (dy / dist) * 0.05;
+        }
       }
       orb.update();
       orb.draw();
@@ -543,15 +581,17 @@ updateScrollAnimations();
     raf = requestAnimationFrame(tick);
   }
 
-  // Only animate when visible
-  const visObs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) { if (!raf) raf = requestAnimationFrame(tick); }
-      else { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-    });
+  function start() { if (!raf) raf = requestAnimationFrame(tick); }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+
+  // Pause when tab is hidden — zero cost while backgrounded
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
   });
-  visObs.observe(canvas);
-  raf = requestAnimationFrame(tick);
+
+  // Canvas is fixed-position (always in viewport), so no IntersectionObserver needed
+  start();
 })();
 
 // ─── INTERACTIVE SCRATCH-TO-REVEAL HERO PORTRAIT ─────────────────────────
@@ -850,19 +890,21 @@ updateScrollAnimations();
     if (!isUnlocked) checkScratchedPercentage();
   }
 
-  // Bind pointer, touch, and mouse listeners
-  canvas.addEventListener('pointerdown', onStart, { passive: false });
-  canvas.addEventListener('touchstart', onStart, { passive: false });
-  canvas.addEventListener('mousedown', onStart, { passive: false });
-
-  window.addEventListener('pointermove', onMove, { passive: false });
-  window.addEventListener('touchmove', onMove, { passive: false });
-  window.addEventListener('mousemove', onMove, { passive: false });
-
-  window.addEventListener('pointerup', onEnd);
-  window.addEventListener('pointercancel', onEnd);
-  window.addEventListener('touchend', onEnd);
-  window.addEventListener('mouseup', onEnd);
+  // Bind via Pointer Events when available (covers mouse + touch in one path);
+  // legacy mouse/touch fallback only for browsers without PointerEvent.
+  if ('PointerEvent' in window) {
+    canvas.addEventListener('pointerdown', onStart, { passive: false });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+  } else {
+    canvas.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onEnd);
+    canvas.addEventListener('touchstart', onStart, { passive: false });
+    window.addEventListener('touchmove', onMove, { passive: false });
+    window.addEventListener('touchend', onEnd);
+  }
 
   // Click on hint pill unlocks card directly
   if (hint) {

@@ -3,22 +3,28 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#171918" />
-  <link rel="icon" type="image/jpeg" href="images/favicon.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="images/favicon.jpg" />
-  <link rel="apple-touch-icon" href="images/favicon.jpg" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description"
+    content="Jaush D'Souza — engineering student and multidisciplinary builder from Mumbai. Selected work across AI, full-stack development, UI/UX and visual design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jaush D'Souza — Digital Workbench" />
+  <meta property="og:description"
+    content="Engineering student building products across AI, full-stack development, UI/UX and visual design." />
+  <link rel="icon" type="image/jpeg" href="images/opt/favicon-64.jpg" />
+  <link rel="apple-touch-icon" href="images/opt/favicon-180.jpg" />
   <title>Jaush D'Souza — Digital Workbench</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=aurora-bg" />
+  <link rel="preload" as="image" href="images/opt/portrait-768.webp"
+    imagesrcset="images/opt/portrait-480.webp 480w, images/opt/portrait-768.webp 768w, images/opt/portrait-960.webp 960w"
+    imagesizes="(max-width: 600px) calc(100vw - 68px), (max-width: 900px) 45vw, (max-width: 1140px) 50vw, 440px"
+    fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=202604" />
 </head>
 
 <body>
-  <main class="workbench" data-desk-mode="focus">
+  <a class="skip-link" href="#about">Skip to content</a>
+  <main class="workbench" id="workbench" data-desk-mode="focus" tabindex="-1">
     <div class="aurora-edge" aria-hidden="true"></div>
     <canvas class="aurora-canvas" id="aurora-canvas" aria-hidden="true"></canvas>
     <div class="aurora-layer" aria-hidden="true"></div>
@@ -115,7 +121,10 @@
           <div class="portrait-frame__clip" aria-hidden="true"></div>
           <div class="portrait-frame__image-wrap" id="portrait-scratch-wrap" tabindex="0" role="region"
             aria-label="Portrait photo. Scratch surface to reveal.">
-            <img class="hero__portrait" src="assets/1000156659.png"
+            <img class="hero__portrait" src="images/opt/portrait-768.webp"
+              srcset="images/opt/portrait-480.webp 480w, images/opt/portrait-768.webp 768w, images/opt/portrait-960.webp 960w"
+              sizes="(max-width: 600px) calc(100vw - 68px), (max-width: 900px) 45vw, (max-width: 1140px) 50vw, 440px"
+              width="1080" height="1425" fetchpriority="high" decoding="async"
               alt="Jaush D'Souza smiling outdoors under string lights" />
             <div class="portrait-frame__glint" aria-hidden="true"></div>
             <canvas class="portrait-scratch__canvas" id="portrait-scratch-canvas"
@@ -348,7 +357,10 @@
               <h3>CAREERPILOT</h3>
               <p class="project-card__type">GUIDED CAMPUS HIRING PLATFORM</p>
               <div class="project-card__preview">
-                <img src="images/careerpilot.png" alt="CareerPilot platform preview thumbnail" loading="lazy" />
+                <img src="images/opt/careerpilot-480.webp"
+                  srcset="images/opt/careerpilot-480.webp 480w, images/opt/careerpilot-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1024" height="547"
+                  alt="CareerPilot platform preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">Resume building, ATS analysis, AI job matching, application tracking,
@@ -365,7 +377,10 @@
               <h3>CLARITY</h3>
               <p class="project-card__type">AI-POWERED FINTECH PLATFORM</p>
               <div class="project-card__preview">
-                <img src="images/clarity.png" alt="Clarity Fintech platform preview thumbnail" loading="lazy" />
+                <img src="images/opt/clarity-480.webp"
+                  srcset="images/opt/clarity-480.webp 480w, images/opt/clarity-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1024" height="546"
+                  alt="Clarity Fintech platform preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">Portfolio tracking, risk exposure dashboards, treasury management and
@@ -383,7 +398,10 @@
               <h3>SVAMITVA</h3>
               <p class="project-card__type">DRONE ORTHOPHOTO FEATURE EXTRACTION</p>
               <div class="project-card__preview">
-                <img src="images/svamitva.jpg" alt="Svamitva computer vision preview thumbnail" loading="lazy" />
+                <img src="images/opt/svamitva-480.webp"
+                  srcset="images/opt/svamitva-480.webp 480w, images/opt/svamitva-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1376" height="768"
+                  alt="Svamitva computer vision preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">Automated property boundary detection and land survey digitization
@@ -399,7 +417,10 @@
               <h3>AI DEEP RESEARCH AGENT</h3>
               <p class="project-card__type">MULTI-STEP RESEARCH ORCHESTRATION</p>
               <div class="project-card__preview">
-                <img src="images/ai_agent.jpg" alt="AI Deep Research Agent preview thumbnail" loading="lazy" />
+                <img src="images/opt/ai_agent-480.webp"
+                  srcset="images/opt/ai_agent-480.webp 480w, images/opt/ai_agent-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1376" height="768"
+                  alt="AI Deep Research Agent preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">Query decomposition, iterative evidence collection, RAG and
@@ -417,7 +438,10 @@
               <h3>MUSIC GENRE CLASSIFIER</h3>
               <p class="project-card__type">WAVEFORM ANALYSIS DEVICE</p>
               <div class="project-card__preview">
-                <img src="images/music_classifier.jpg" alt="Music Genre Classifier preview thumbnail" loading="lazy" />
+                <img src="images/opt/music_classifier-480.webp"
+                  srcset="images/opt/music_classifier-480.webp 480w, images/opt/music_classifier-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1376" height="768"
+                  alt="Music Genre Classifier preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">MFCC extraction and spectral analysis across KNN, Random Forest and
@@ -435,8 +459,10 @@
               <h3>RETAIL SALES FORECASTING</h3>
               <p class="project-card__type">ANALOG CHART RECORDER</p>
               <div class="project-card__preview">
-                <img src="images/sales_forecasting.jpg" alt="Retail Sales Forecasting preview thumbnail"
-                  loading="lazy" />
+                <img src="images/opt/sales_forecasting-480.webp"
+                  srcset="images/opt/sales_forecasting-480.webp 480w, images/opt/sales_forecasting-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1376" height="768"
+                  alt="Retail Sales Forecasting preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
               </div>
               <p class="project-card__description">Time-based feature engineering, trend and seasonality analysis,
@@ -454,14 +480,11 @@
               <h3> RESUME PARSER</h3>
               <p class="project-card__type">DOCUMENT SCANNER</p>
               <div class="project-card__preview">
-                <img src="images/job_parser.jpg" alt="Job Description Parser preview thumbnail" loading="lazy" />
+                <img src="images/opt/job_parser-480.webp"
+                  srcset="images/opt/job_parser-480.webp 480w, images/opt/job_parser-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1376" height="768"
+                  alt="Job Description Parser preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">SYSTEM PREVIEW</div>
-                <a href="https://github.com/Kennethd21/resume-parser" target="_blank"
-<<<<<<< HEAD
-                  rel="noreferrer">GITHUB REPO ↗</a>
-=======
-                  rel="noreferrer">GITHUB REPO ↗</a>                
->>>>>>> 429609c57b2142774d4bb4d65ae535ffc2a197c9
               </div>
               <p class="project-card__description">Skill extraction, qualification parsing and experience detection from
                 job descriptions.</p>
@@ -476,7 +499,10 @@
               <h3>ROUTESENSE</h3>
               <p class="project-card__type">SMART STUDENT MOBILITY + SAFETY</p>
               <div class="project-card__preview">
-                <img src="images/routesense.png" alt="RouteSense product preview thumbnail" loading="lazy" />
+                <img src="images/opt/routesense-480.webp"
+                  srcset="images/opt/routesense-480.webp 480w, images/opt/routesense-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1024" height="858"
+                  alt="RouteSense product preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">DESIGN PREVIEW</div>
               </div>
               <p class="project-card__description">Route optimization, incident reporting, travel groups, emergency
@@ -493,7 +519,10 @@
               <h3>NAGRIK</h3>
               <p class="project-card__type">CIVIC ISSUE REPORTING APPLICATION</p>
               <div class="project-card__preview">
-                <img src="images/nagrik.png" alt="Nagrik UI UX app preview thumbnail" loading="lazy" />
+                <img src="images/opt/nagrik-480.webp"
+                  srcset="images/opt/nagrik-480.webp 480w, images/opt/nagrik-847.webp 847w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="847" height="505"
+                  alt="Nagrik UI UX app preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">DESIGN PREVIEW</div>
               </div>
               <p class="project-card__description">Accessible flows for issue reporting, categorization, location
@@ -511,7 +540,10 @@
               <h3>CLARITY / GENZ FINANCE</h3>
               <p class="project-card__type">FINANCE MANAGEMENT APP</p>
               <div class="project-card__preview">
-                <img src="images/clarity_genz.png" alt="Clarity GenZ Finance UI preview thumbnail" loading="lazy" />
+                <img src="images/opt/clarity_genz-480.webp"
+                  srcset="images/opt/clarity_genz-480.webp 480w, images/opt/clarity_genz-685.webp 685w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="685" height="597"
+                  alt="Clarity GenZ Finance UI preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">DESIGN PREVIEW</div>
               </div>
               <p class="project-card__description">A design system, interactive prototype and user flows for a finance
@@ -528,7 +560,10 @@
               <h3>SANCTORY PREMIUM GHEE</h3>
               <p class="project-card__type">LANDING PAGE + PRODUCT PAGE</p>
               <div class="project-card__preview">
-                <img src="images/sanctory.png" alt="Sanctory Premium Ghee web preview thumbnail" loading="lazy" />
+                <img src="images/opt/sanctory-480.webp"
+                  srcset="images/opt/sanctory-480.webp 480w, images/opt/sanctory-666.webp 666w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="666" height="462"
+                  alt="Sanctory Premium Ghee web preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">DESIGN PREVIEW</div>
               </div>
               <p class="project-card__description">A premium food brand web experience spanning a considered landing
@@ -546,7 +581,10 @@
               <h3>VANGUARD AUDIO</h3>
               <p class="project-card__type">VA-01 WIRELESS HEADPHONES</p>
               <div class="project-card__preview">
-                <img src="images/vanguard.jpg" alt="Vanguard Audio identity preview thumbnail" loading="lazy" />
+                <img src="images/opt/vanguard-480.webp"
+                  srcset="images/opt/vanguard-480.webp 480w, images/opt/vanguard-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1024" height="853"
+                  alt="Vanguard Audio identity preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">BRAND PREVIEW</div>
               </div>
               <p class="project-card__description">A luxury identity system built around “SAME FREQUENCIES. A HIGHER
@@ -564,7 +602,10 @@
               <h3>CAMPUS CRISIS</h3>
               <p class="project-card__type">FIRST RESPONSE / MULTI-AGENT RESCUE GAME</p>
               <div class="project-card__preview">
-                <img src="images/campus_crisis.png" alt="Campus Crisis game menu preview thumbnail" loading="lazy" />
+                <img src="images/opt/campus_crisis-480.webp"
+                  srcset="images/opt/campus_crisis-480.webp 480w, images/opt/campus_crisis-960.webp 960w"
+                  sizes="(max-width: 768px) calc(100vw - 68px), 420px" width="1917" height="1076"
+                  alt="Campus Crisis game menu preview thumbnail" loading="lazy" decoding="async" />
                 <div class="project-card__preview-badge">GAME PREVIEW</div>
               </div>
               <p class="project-card__description">A top-down, time-pressured rescue game where an autonomous team of
@@ -687,7 +728,7 @@
       </div>
     </section>
   </main>
-  <script src="script.js?v=aurora-bg"></script>
+  <script src="script.js?v=202604"></script>
 </body>
 
 </html>
