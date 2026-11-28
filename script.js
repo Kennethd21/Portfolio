@@ -64,33 +64,6 @@ if (workbench) {
   reducedMotionQuery.addEventListener('change', syncParallax);
 }
 
-// Hardware Panel: Mode Switch & Ambience Meter
-const meterValue = document.querySelector('[data-meter-value]');
-const meterTrack = document.querySelector('.meter-track span');
-
-document.querySelectorAll('.mode-switch__button').forEach((button) => {
-  button.addEventListener('click', () => {
-    const mode = button.dataset.mode;
-    if (workbench) workbench.dataset.deskMode = mode;
-    document.querySelectorAll('.mode-switch__button').forEach((item) => item.classList.toggle('is-active', item === button));
-
-    if (meterValue && meterTrack) {
-      const targetVal = mode === 'explore' ? 94 : 68;
-      let startVal = parseInt(meterValue.textContent, 10) || 68;
-      const step = startVal < targetVal ? 1 : -1;
-      const timer = setInterval(() => {
-        if (startVal === targetVal) {
-          clearInterval(timer);
-        } else {
-          startVal += step;
-          meterValue.textContent = startVal;
-        }
-      }, 15);
-      meterTrack.style.width = `${targetVal}%`;
-    }
-  });
-});
-
 // Scroll Reveal Animations — re-trigger on every scroll-in/out
 const revealItems = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window) {
@@ -277,7 +250,7 @@ function initProjectCoverflow() {
   frame.addEventListener('pointerdown', (e) => {
     if (e.target.closest('a, button')) return;
     if (rafId) cancelAnimationFrame(rafId);
-    try { frame.setPointerCapture(e.pointerId); } catch (_) {}
+    try { frame.setPointerCapture(e.pointerId); } catch (_) { }
     dragData = { id: e.pointerId, x: e.clientX, pos, v: 0, t: performance.now() };
   });
 
@@ -298,7 +271,7 @@ function initProjectCoverflow() {
     const carried = Math.max(-2, Math.min(2, dragData.v * 0.18));
     settle(Math.round(pos + carried));
     dragData = null;
-    try { frame.releasePointerCapture(e.pointerId); } catch (_) {}
+    try { frame.releasePointerCapture(e.pointerId); } catch (_) { }
   };
 
   frame.addEventListener('pointerup', endDrag);
@@ -890,7 +863,7 @@ if (!('IntersectionObserver' in window)) {
     if (isUnlocked) return;
     if (e.type === 'touchstart') e.preventDefault();
     if (e.target && e.target.setPointerCapture && e.pointerId !== undefined) {
-      try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+      try { e.target.setPointerCapture(e.pointerId); } catch (_) { }
     }
     isScratching = true;
     wrap.classList.add('is-scratching');
@@ -910,7 +883,7 @@ if (!('IntersectionObserver' in window)) {
   function onEnd(e) {
     if (!isScratching) return;
     if (e && e.target && e.target.releasePointerCapture && e.pointerId !== undefined) {
-      try { e.target.releasePointerCapture(e.pointerId); } catch (_) {}
+      try { e.target.releasePointerCapture(e.pointerId); } catch (_) { }
     }
     isScratching = false;
     if (!isUnlocked) checkScratchedPercentage();
