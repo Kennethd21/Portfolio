@@ -305,6 +305,27 @@ function initProjectCoverflow() {
   frame.addEventListener('pointercancel', endDrag);
 
   function measure() {
+    if (activeCards.length > 0) {
+      activeCards.forEach((card) => {
+        card.style.height = 'auto';
+      });
+
+      let maxHeight = 0;
+      activeCards.forEach((card) => {
+        if (card.offsetHeight > maxHeight) {
+          maxHeight = card.offsetHeight;
+        }
+      });
+
+      activeCards.forEach((card) => {
+        card.style.height = '';
+      });
+
+      if (maxHeight > 0) {
+        track.style.height = `${maxHeight}px`;
+      }
+    }
+
     const sampleCard = activeCards[0] || allCards[0];
     if (sampleCard && sampleCard.offsetWidth > 0) {
       cardWidth = sampleCard.offsetWidth;
@@ -325,6 +346,9 @@ function initProjectCoverflow() {
     measure();
   });
   window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measure);
+  }
 }
 
 initProjectCoverflow();
