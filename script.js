@@ -25,8 +25,8 @@ if (workbench) {
   };
 
   function updateParallax() {
-    currentX += (mouseX - currentX) * 0.1;
-    currentY += (mouseY - currentY) * 0.1;
+    currentX += (mouseX - currentX) * 0.18;
+    currentY += (mouseY - currentY) * 0.18;
 
     layers.forEach((layer) => {
       const depth = Number(layer.dataset.depth) || 0.1;
@@ -182,13 +182,13 @@ function initProjectCoverflow() {
 
     function step() {
       const remaining = target - pos;
-      if (Math.abs(remaining) < 0.0004) {
+      if (Math.abs(remaining) < 0.001) {
         pos = target;
         paint();
         rafId = null;
         return;
       }
-      pos += remaining * 0.16;
+      pos += remaining * 0.28;
       paint();
       rafId = requestAnimationFrame(step);
     }
