@@ -442,7 +442,9 @@ if (!('IntersectionObserver' in window)) {
 (function initAurora() {
   const canvas = document.getElementById('aurora-canvas');
   if (!canvas || !canvas.getContext) return;
-  if (reducedMotionQuery.matches) { canvas.style.display = 'none'; return; }
+  if (reducedMotionQuery.matches) {
+    // Canvas remains visible; reduced motion only affects particle count/glow below
+  }
   const ctx = canvas.getContext('2d');
   const isCoarse = coarsePointerQuery.matches;
   const useGlow = !isCoarse && !reducedMotionQuery.matches;
