@@ -392,7 +392,8 @@ if (catCursor) {
 
   function syncCursor() {
     const enable = finePointerQuery.matches;
-    if (enable === cursorEnabled) return;
+    // If state hasn't changed, only re-apply if we're on mobile and listeners were removed
+    if (enable === cursorEnabled && cursorEnabled !== false) return;
     cursorEnabled = enable;
     // Remove all existing listeners first
     document.removeEventListener('pointermove', onCursorMove);
@@ -400,12 +401,13 @@ if (catCursor) {
     document.removeEventListener('pointerout', onCursorOut);
     document.removeEventListener('touchmove', onTouchMove);
     if (enable) {
+      // Desktop: use pointer events
       document.addEventListener('pointermove', onCursorMove, { passive: true });
       document.addEventListener('pointerover', onCursorOver);
       document.addEventListener('pointerout', onCursorOut);
       catCursor.classList.add('is-visible');
     } else {
-      // Fall back to touch move for mobile devices
+      // Mobile/coarse pointer: always set up touch move to avoid cursor staying centered
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReducedMotion) {
         document.addEventListener('touchmove', onTouchMove, { passive: true });
