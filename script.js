@@ -326,7 +326,7 @@ function initProjectCoverflow() {
 
 initProjectCoverflow();
 
-// Custom Cat Cursor — desktop only (fine pointer). No listeners/rAF on touch.
+// Custom Cat Cursor — works on desktop (mouse) and mobile (touch)
 const catCursor = document.querySelector('.cat-cursor');
 if (catCursor) {
   let cursorX = window.innerWidth / 2;
@@ -354,6 +354,16 @@ if (catCursor) {
     cursorY = event.clientY;
     catCursor.classList.add('is-visible');
     if (!rafId) rafId = requestAnimationFrame(renderCursor);
+  };
+
+  const onTouchMove = (event) => {
+    if (event.touches.length > 0) {
+      const touch = event.touches[0];
+      cursorX = touch.clientX;
+      cursorY = touch.clientY;
+      catCursor.classList.add('is-visible');
+      if (!rafId) rafId = requestAnimationFrame(renderCursor);
+    }
   };
 
   const onCursorOver = (event) => {
@@ -384,14 +394,22 @@ if (catCursor) {
     const enable = finePointerQuery.matches;
     if (enable === cursorEnabled) return;
     cursorEnabled = enable;
+    // Remove all existing listeners first
+    document.removeEventListener('pointermove', onCursorMove);
+    document.removeEventListener('pointerover', onCursorOver);
+    document.removeEventListener('pointerout', onCursorOut);
+    document.removeEventListener('touchmove', onTouchMove);
     if (enable) {
       document.addEventListener('pointermove', onCursorMove, { passive: true });
       document.addEventListener('pointerover', onCursorOver);
       document.addEventListener('pointerout', onCursorOut);
+      catCursor.classList.add('is-visible');
     } else {
-      document.removeEventListener('pointermove', onCursorMove);
-      document.removeEventListener('pointerover', onCursorOver);
-      document.removeEventListener('pointerout', onCursorOut);
+      // Fall back to touch move for mobile devices
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        document.addEventListener('touchmove', onTouchMove, { passive: true });
+      }
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       catCursor.classList.remove('is-visible', 'is-hovering');
     }
