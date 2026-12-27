@@ -359,10 +359,16 @@ if (catCursor) {
   const onTouchMove = (event) => {
     if (event.touches.length > 0) {
       const touch = event.touches[0];
+      // On mobile, set position directly for responsive 1:1 mapping
+      // instead of using easing (which was designed for mouse smooth following
+      // and causes jitter when touch events fire 60fps+)
       cursorX = touch.clientX;
       cursorY = touch.clientY;
       catCursor.classList.add('is-visible');
-      if (!rafId) rafId = requestAnimationFrame(renderCursor);
+      // Direct positioning — set left/top directly, no rAF queuing
+      // The CSS transform translate(-50%, -50%) centers the 48px cursor on this position
+      catCursor.style.left = `${cursorX}px`;
+      catCursor.style.top = `${cursorY}px`;
     }
   };
 
