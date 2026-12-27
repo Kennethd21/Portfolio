@@ -2239,7 +2239,7 @@ button:focus-visible {
     display: grid;
     place-items: center;
     pointer-events: none;
-    opacity: .72;
+    opacity: 0;
     transform: translate(-50%, -50%) rotate(-8deg) scale(.85);
     transition: opacity .2s, transform .22s cubic-bezier(.2, .8, .2, 1);
     filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .35));

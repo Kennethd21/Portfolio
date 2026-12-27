@@ -326,7 +326,7 @@ function initProjectCoverflow() {
 
 initProjectCoverflow();
 
-// Custom Cat Cursor — works on desktop (mouse) and mobile (touch)
+// Custom Cat Cursor — desktop only (fine pointer). Hidden on mobile/touch.
 const catCursor = document.querySelector('.cat-cursor');
 if (catCursor) {
   let cursorX = window.innerWidth / 2;
@@ -356,22 +356,6 @@ if (catCursor) {
     if (!rafId) rafId = requestAnimationFrame(renderCursor);
   };
 
-  const onTouchMove = (event) => {
-    if (event.touches.length > 0) {
-      const touch = event.touches[0];
-      // On mobile, set position directly for responsive 1:1 mapping
-      // instead of using easing (which was designed for mouse smooth following
-      // and causes jitter when touch events fire 60fps+)
-      cursorX = touch.clientX;
-      cursorY = touch.clientY;
-      catCursor.classList.add('is-visible');
-      // Direct positioning — set left/top directly, no rAF queuing
-      // The CSS transform translate(-50%, -50%) centers the 48px cursor on this position
-      catCursor.style.left = `${cursorX}px`;
-      catCursor.style.top = `${cursorY}px`;
-    }
-  };
-
   const onCursorOver = (event) => {
     const target = event.target instanceof Element ? event.target.closest('a, button, input, textarea, .desk-sticker, .skill-switch, .portrait-frame__image-wrap, [data-clickable]') : null;
     if (!target) return;
@@ -398,26 +382,17 @@ if (catCursor) {
 
   function syncCursor() {
     const enable = finePointerQuery.matches;
-    // If state hasn't changed, only re-apply if we're on mobile and listeners were removed
-    if (enable === cursorEnabled && cursorEnabled !== false) return;
+    if (enable === cursorEnabled) return;
     cursorEnabled = enable;
-    // Remove all existing listeners first
     document.removeEventListener('pointermove', onCursorMove);
     document.removeEventListener('pointerover', onCursorOver);
     document.removeEventListener('pointerout', onCursorOut);
-    document.removeEventListener('touchmove', onTouchMove);
     if (enable) {
-      // Desktop: use pointer events
       document.addEventListener('pointermove', onCursorMove, { passive: true });
       document.addEventListener('pointerover', onCursorOver);
       document.addEventListener('pointerout', onCursorOut);
       catCursor.classList.add('is-visible');
     } else {
-      // Mobile/coarse pointer: always set up touch move to avoid cursor staying centered
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReducedMotion) {
-        document.addEventListener('touchmove', onTouchMove, { passive: true });
-      }
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
       catCursor.classList.remove('is-visible', 'is-hovering');
     }
